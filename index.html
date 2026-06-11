@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>PARA O MEU AMOR</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body{
+            background-color: red;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .painel{
+            background-color: white;                
+            width: 100%;
+            max-width: 500px;
+            border-radius: 20px;        
+            text-align: center;
+            padding: 30px 20px;
+            font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        /* Estilo responsivo para a imagem */
+        .painel img {
+            max-width: 100%;
+            height: auto;
+            margin: 20px 0;
+            border-radius: 10px;
+        }
+
+        /* Ajuste para telas pequenas */
+        h1 {
+            font-size: 1.5rem;
+        }
+
+        h2 {
+            font-size: 1.2rem;
+            margin: 20px 0;
+        }
+
+        .botoes {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+            position: relative;
+            min-height: 60px;
+        }
+
+        #sim, #nao {
+            height: 50px;
+            width: 100px;
+            background-color: red;
+            border: 2px solid white;
+            border-radius: 10px;
+            color: white;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        #sim:active {
+            transform: scale(0.95);
+        }
+
+        /* Botão Não - versão para touch */
+        #nao {
+            position: relative;
+            transition: all 0.2s ease;
+        }
+
+        /* Mensagem para mobile */
+        .aviso-mobile {
+            margin-top: 20px;
+            font-size: 0.8rem;
+            color: #666;
+            display: none;
+        }
+
+        /* Mostra aviso só em mobile */
+        @media (max-width: 768px) {
+            .aviso-mobile {
+                display: block;
+            }
+            
+            #sim, #nao {
+                width: 80px;
+                height: 45px;
+                font-size: 1rem;
+            }
+        }
+
+        /* Para desktop mantém a fuga */
+        @media (min-width: 769px) {
+            #nao {
+                position: absolute;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="painel">
+        <h1>💝 FELIZ DIA DOS NAMORADOS 💝</h1>
+        
+        <img src="https://i.pinimg.com/originals/fa/49/4e/fa494e85b6099eda29f75fa0ae547e7a.gif" alt="Gif romântico">
+
+        <h2>Você me ama como eu te amo? 💖</h2>
+        
+        <div class="botoes">
+            <button id="sim" onclick="alert('Eu também te amo muito! ❤️🥰')"> Sim! 💕</button>
+            <button id="nao" onclick="fujaMobile()"> Não! 😅</button>
+        </div>
+        
+        <div class="aviso-mobile">
+            📱 Tente clicar no "Não" se conseguir... 😈
+        </div>
+    </div>
+
+    <script>
+        // Versão para desktop (com mouse)
+        if(window.innerWidth > 768) {
+            const botaoNao = document.getElementById("nao");
+            botaoNao.addEventListener("mouseover", function() {
+                var larguraJanela = window.innerWidth;
+                var alturaJanela = window.innerHeight;
+                var maxX = larguraJanela - this.offsetWidth;
+                var maxY = alturaJanela - this.offsetHeight;
+                var aleatorioX = Math.floor(Math.random() * maxX);
+                var aleatorioY = Math.floor(Math.random() * maxY);
+                
+                this.style.position = "absolute";
+                this.style.left = aleatorioX + "px";
+                this.style.top = aleatorioY + "px";
+            });
+        }
+        
+        // Versão para mobile (toque)
+        function fujaMobile() {
+            if(window.innerWidth <= 768) {
+                const botaoNao = document.getElementById("nao");
+                const botoes = document.querySelector(".botoes");
+                
+                // Frases aleatórias de desistência
+                const frases = [
+                    "Não tem como fugir! 💕", 
+                    "Me ama sim! 🥰", 
+                    "Para de teimar! 😘",
+                    "Clica no SIM! ❤️",
+                    "Vencida(o)! 💖"
+                ];
+                
+                const fraseAleatoria = frases[Math.floor(Math.random() * frases.length)];
+                
+                // Mostra mensagem em vez de fugir
+                alert(fraseAleatoria);
+                
+                // Troca a posição (finge que foge)
+                const posX = Math.random() * (botoes.clientWidth - botaoNao.offsetWidth);
+                const posY = Math.random() * (botoes.clientHeight - botaoNao.offsetHeight);
+                
+                botaoNao.style.position = "relative";
+                botaoNao.style.transform = `translate(${posX}px, ${posY}px)`;
+            }
+        }
+    </script>
+</body>
+</html>
